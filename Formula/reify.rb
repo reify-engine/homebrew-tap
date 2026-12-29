@@ -2,7 +2,7 @@ class Reify < Formula
   desc "Deterministic C++23 game engine built exclusively for AI Agents"
   homepage "https://github.com/reify-engine/reify"
   license any_of: ["Apache-2.0", "MIT"]
-  version "0.1.0"
+  version "0.2.0"
 
   depends_on "cmake"
   depends_on "libpng"
@@ -15,23 +15,23 @@ class Reify < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/reify-engine/reify/releases/download/v0.1.0/reify-v0.1.0-macos-arm64-sdk.tar.gz"
+      url "https://github.com/reify-engine/reify/releases/download/v0.2.0/reify-v0.2.0-macos-arm64-sdk.tar.gz"
       # Stamp exact release digest via scripts/update_homebrew_formula.sh from release-out/SHA256SUMS.txt
-      sha256 "c895b10e8c8ad2df631e4982ac30f85556bb82dfaaaca3e21d7d09aeef5eb1c1"
+      sha256 "6eca80198849f495d6c9e3a91302af7edd7350bea4a636034fdfd3afcc446891"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/reify-engine/reify/releases/download/v0.1.0/reify-v0.1.0-linux-x86_64-sdk.tar.gz"
+      url "https://github.com/reify-engine/reify/releases/download/v0.2.0/reify-v0.2.0-linux-x86_64-sdk.tar.gz"
       # Stamp exact release digest via scripts/update_homebrew_formula.sh from release-out/SHA256SUMS.txt
-      sha256 "42210d6c5771118209309f86eb60013a647c3098204efe752db9bb429718cb36"
+      sha256 "af4d45161813d9a686ca3ade3e76fd68c646652d03687e0977bf45ef8ff2e8a1"
     end
   end
 
   def install
     if build.head?
-      modules = "core;sim;physics;gfx;geo;anim;scene;audio;audio_device;world;verify;ui;platform;session;vfx"
+      modules = "core;sim;physics;gfx;geo;anim;scene;audio;audio_device;world;verify;ui;platform;session;vfx;jit"
       args = std_cmake_args(install_prefix: prefix) + [
         "-G", "Ninja",
         "-DCMAKE_BUILD_TYPE=Release",
@@ -82,12 +82,12 @@ class Reify < Formula
       Homebrew's symlink (no --sdk flag needed; use --sdk to select a different SDK).
 
       For raw CMake projects, pass -DCMAKE_PREFIX_PATH=#{opt_prefix} and use:
-        find_package(Reify 0.1 CONFIG REQUIRED COMPONENTS core)
+        find_package(Reify 0.2 CONFIG REQUIRED COMPONENTS core)
     EOS
   end
 
   test do
-    assert_match "Reify", shell_output("#{bin}/reify --version")
+    assert_match "0.2.0", shell_output("#{bin}/reify --version")
     assert_predicate bin/"ae_plugin_worker", :executable?
   end
 end
