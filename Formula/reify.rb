@@ -2,7 +2,7 @@ class Reify < Formula
   desc "Deterministic C++23 game engine built exclusively for AI Agents"
   homepage "https://github.com/reify-engine/reify"
   license any_of: ["Apache-2.0", "MIT"]
-  version "0.2.0"
+  version "0.3.0"
 
   depends_on "cmake"
   depends_on "libpng"
@@ -15,23 +15,23 @@ class Reify < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/reify-engine/reify/releases/download/v0.2.0/reify-v0.2.0-macos-arm64-sdk.tar.gz"
+      url "https://github.com/reify-engine/reify/releases/download/v0.3.0/reify-v0.3.0-macos-arm64-sdk.tar.gz"
       # Stamp exact release digest via scripts/update_homebrew_formula.sh from release-out/SHA256SUMS.txt
-      sha256 "6eca80198849f495d6c9e3a91302af7edd7350bea4a636034fdfd3afcc446891"
+      sha256 "74c727cd6ef60d045b105b9624f417d4e81044947f6f0cebc4230d5e7e6eb9ed"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/reify-engine/reify/releases/download/v0.2.0/reify-v0.2.0-linux-x86_64-sdk.tar.gz"
+      url "https://github.com/reify-engine/reify/releases/download/v0.3.0/reify-v0.3.0-linux-x86_64-sdk.tar.gz"
       # Stamp exact release digest via scripts/update_homebrew_formula.sh from release-out/SHA256SUMS.txt
-      sha256 "af4d45161813d9a686ca3ade3e76fd68c646652d03687e0977bf45ef8ff2e8a1"
+      sha256 "d5c0b61b8913ec44b5365bb4d2c0ef9c7ed946d581df1d2ec0b1132bde140047"
     end
   end
 
   def install
     if build.head?
-      modules = "core;sim;physics;gfx;geo;anim;scene;audio;audio_device;world;verify;ui;platform;session;vfx;jit"
+      modules = "core;sim;physics;gfx;geo;anim;scene;audio;audio_device;world;verify;ui;platform;session;vfx;jit;continuum;consensus"
       args = std_cmake_args(install_prefix: prefix) + [
         "-G", "Ninja",
         "-DCMAKE_BUILD_TYPE=Release",
@@ -48,8 +48,20 @@ class Reify < Formula
       system "cmake", "--build", "build", "--target", "install"
     else
       # Homebrew stages a single-root tarball inside its SDK directory.
-      %w[bin/reify bin/ae bin/ae_plugin_worker include/ae/abi_v3.h lib/cmake/Reify/ReifyConfig.cmake
-         share/reify/SUPPORTED_MODULES.json REIFY_SDK_VERSION.json].each do |entry|
+      %w[
+        bin/reify
+        bin/ae
+        bin/ae_plugin_worker
+        include/ae/abi_v3.h
+        include/ae/rig_pose_v1.h
+        lib/cmake/Reify/ReifyConfig.cmake
+        share/reify/SUPPORTED_MODULES.json
+        REIFY_SDK_VERSION.json
+        LICENSE-APACHE
+        LICENSE-MIT
+        COPYRIGHT
+        THIRD_PARTY_NOTICES.md
+      ].each do |entry|
         odie "Incomplete SDK: missing #{entry}" unless File.file?(entry)
       end
       # Keep reify, ae, and sibling ae_plugin_worker together in bin/ so sandbox worker resolution works.
@@ -74,20 +86,27 @@ class Reify < Formula
 
   def caveats
     <<~EOS
-      Reify CLI and CMake SDK have been installed into the Homebrew prefix:
+      Reify v0.3.0 CLI (29 subcommands) and CMake SDK (18 selective-link modules)
+      have been installed into the Homebrew prefix:
         CLI:   #{opt_bin}/reify (with sibling ae_plugin_worker)
         CMake: #{opt_lib}/cmake/Reify
 
       'reify new-game' and 'reify build' resolve the SDK prefix automatically through
       Homebrew's symlink (no --sdk flag needed; use --sdk to select a different SDK).
 
+      Installed SDKs bundle 0 regional .ttf fonts (built-in ASCII fallback works out
+      of the box; pass --font <path.ttf> or scene_manifest.json font.path for UTF-8).
+
       For raw CMake projects, pass -DCMAKE_PREFIX_PATH=#{opt_prefix} and use:
-        find_package(Reify 0.2 CONFIG REQUIRED COMPONENTS core)
+        find_package(Reify 0.3 CONFIG REQUIRED COMPONENTS core)
     EOS
   end
 
   test do
-    assert_match "0.2.0", shell_output("#{bin}/reify --version")
+    assert_match "0.3.0", shell_output("#{bin}/reify --version")
     assert_predicate bin/"ae_plugin_worker", :executable?
+    out = shell_output("#{bin}/reify new-game --name brew_smoke --out #{testpath}/brew_smoke --modules core;sim;ui;audio")
+    assert_match "\"status\":\"ok\"", out.gsub(/\s+/, "")
+    assert_predicate testpath/"brew_smoke/src/game_v3.cpp", :exist?
   end
 end
