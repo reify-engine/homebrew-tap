@@ -1,6 +1,6 @@
 # Reify Homebrew Tap (`reify-engine/homebrew-tap`)
 
-Official Homebrew tap for **[Reify v0.3.0](https://github.com/reify-engine/reify)** — the deterministic C++23 game engine built exclusively for AI Agents (18 selective-link modules, 29 CLI subcommands, native macOS Metal + Linux Vulkan).
+Official Homebrew tap for **[Reify v0.3.2](https://github.com/reify-engine/reify)** — the deterministic C++23 game engine built exclusively for AI Agents (18 selective-link modules, 29 CLI subcommands, native macOS Metal + Linux Vulkan).
 
 ## Install
 
@@ -29,8 +29,8 @@ The prebuilt SDK installs `bin/` (`reify`, `ae`, and sibling `ae_plugin_worker`)
 
 ## Supported Platforms
 
-- **macOS Apple Silicon (`arm64`)**: Prebuilt SDK tarball (`reify-v0.3.0-macos-arm64-sdk.tar.gz`)
-- **Linux `x86_64`**: Prebuilt SDK tarball (`reify-v0.3.0-linux-x86_64-sdk.tar.gz`)
+- **macOS Apple Silicon (`arm64`)**: Prebuilt SDK tarball (`reify-v0.3.2-macos-arm64-sdk.tar.gz`)
+- **Linux `x86_64`**: Prebuilt SDK tarball (`reify-v0.3.2-linux-x86_64-sdk.tar.gz`)
 
 ## License
 
