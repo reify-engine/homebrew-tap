@@ -2,7 +2,7 @@ class Reify < Formula
   desc "Deterministic C++23 game engine built exclusively for AI Agents"
   homepage "https://github.com/reify-engine/reify"
   license any_of: ["Apache-2.0", "MIT"]
-  version "0.3.0"
+  version "0.3.2"
 
   depends_on "cmake"
   depends_on "libpng"
@@ -15,17 +15,17 @@ class Reify < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/reify-engine/reify/releases/download/v0.3.0/reify-v0.3.0-macos-arm64-sdk.tar.gz"
+      url "https://github.com/reify-engine/reify/releases/download/v0.3.2/reify-v0.3.2-macos-arm64-sdk.tar.gz"
       # Stamp exact release digest via scripts/update_homebrew_formula.sh from release-out/SHA256SUMS.txt
-      sha256 "74c727cd6ef60d045b105b9624f417d4e81044947f6f0cebc4230d5e7e6eb9ed"
+      sha256 "85f5eeb6923784996d11db34dca57574d45979b43509b83ebfa28ac9423adf18"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/reify-engine/reify/releases/download/v0.3.0/reify-v0.3.0-linux-x86_64-sdk.tar.gz"
+      url "https://github.com/reify-engine/reify/releases/download/v0.3.2/reify-v0.3.2-linux-x86_64-sdk.tar.gz"
       # Stamp exact release digest via scripts/update_homebrew_formula.sh from release-out/SHA256SUMS.txt
-      sha256 "d5c0b61b8913ec44b5365bb4d2c0ef9c7ed946d581df1d2ec0b1132bde140047"
+      sha256 "75e33dd7b2ea117d1990e3397ea87d83aee1ff6b6d9b7ba3c873bab38901942f"
     end
   end
 
@@ -86,7 +86,7 @@ class Reify < Formula
 
   def caveats
     <<~EOS
-      Reify v0.3.0 CLI (29 subcommands) and CMake SDK (18 selective-link modules)
+      Reify v0.3.2 CLI (29 subcommands) and CMake SDK (18 selective-link modules)
       have been installed into the Homebrew prefix:
         CLI:   #{opt_bin}/reify (with sibling ae_plugin_worker)
         CMake: #{opt_lib}/cmake/Reify
@@ -97,13 +97,15 @@ class Reify < Formula
       Installed SDKs bundle 0 regional .ttf fonts (built-in ASCII fallback works out
       of the box; pass --font <path.ttf> or scene_manifest.json font.path for UTF-8).
 
+      Note: v0.3.2 macOS ARM64 binaries use hardened ad-hoc runtime signing (--options runtime).
+
       For raw CMake projects, pass -DCMAKE_PREFIX_PATH=#{opt_prefix} and use:
         find_package(Reify 0.3 CONFIG REQUIRED COMPONENTS core)
     EOS
   end
 
   test do
-    assert_match "0.3.0", shell_output("#{bin}/reify --version")
+    assert_match "0.3.2", shell_output("#{bin}/reify --version")
     assert_predicate bin/"ae_plugin_worker", :executable?
     out = shell_output("#{bin}/reify new-game --name brew_smoke --out #{testpath}/brew_smoke --modules core;sim;ui;audio")
     assert_match "\"status\":\"ok\"", out.gsub(/\s+/, "")
